@@ -95,7 +95,7 @@ class UpdateStoreChecker {
       if (source == null) return false;
 
       // Check if an update is available in the store
-      return _checkUpdateStore(source, storeVersion: storeVersion);
+      return await _checkUpdateStore(source, storeVersion: storeVersion);
     } on Exception catch (e) {
       debugPrint('[🔄 Update: checkUpdate] err: $e');
       return false;
@@ -118,7 +118,7 @@ class UpdateStoreChecker {
       if (source == null) return false;
 
       // Redirect to the update page in the store
-      return source.update();
+      return await source.update();
     } on Exception catch (e) {
       debugPrint('[🔄 Update: update] err: $e');
     }
@@ -143,7 +143,7 @@ class UpdateStoreChecker {
       if (source == null) return null;
 
       // Fetch the version from the store
-      return _getStoreVersion(source);
+      return await _getStoreVersion(source);
     } on Exception catch (e) {
       debugPrint('[🔄 Update: getStoreVersion] err: $e');
       return null;
